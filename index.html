@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medically — Clinic &amp; Pharmacy Software with a Free Clinic Website</title>
+<meta name="description" content="Medically runs your clinic and pharmacy from one screen: token queue, prescriptions, billing, pharmacy stock, cash closing and payroll. Free clinic website included. Live in about a week.">
+<meta property="og:title" content="Medically — your clinic and pharmacy on one screen">
+<meta property="og:description" content="Queue, prescriptions, pharmacy stock, cash closing and payroll. Free clinic website. Live in about a week.">
+<meta property="og:image" content="https://getmedically.in/assets/logo.webp">
+<meta property="og:url" content="https://getmedically.in/">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0b1f4b;background:#fff}
+a{color:#087a5b}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.disp{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:-1px}
+.kick{margin:0;font-size:14px;font-weight:700;letter-spacing:1.5px;color:#087a5b}
+.muted{color:#3d5560}
+.btn{display:inline-block;text-decoration:none;border-radius:10px;font-weight:700;font-size:16px;padding:14px 22px;border:none;cursor:pointer;font-family:inherit}
+.btn-mint{background:#2fbf86;color:#0b1f4b}
+.btn-green{background:#087a5b;color:#fff}
+.btn-line{background:#fff;color:#0b1f4b;border:1.5px solid #c9d8d3}
+header{background:#0b1f4b}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo-chip{background:#fff;border-radius:10px;padding:4px 10px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-weight:500}
+nav a{color:#c9d4e8;text-decoration:none}
+.hero{background:#0b1f4b;color:#fff}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:56px;padding-bottom:80px}
+.hero h1{margin:12px 0 0;font-size:clamp(40px,5vw,60px);line-height:1.02}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#c9d4e8}
+.row .field{flex:1 1 180px;min-width:0}
+.field input,.field select{width:100%;min-width:0}
+.field input,.field select{font-size:16px;padding:13px 14px;border-radius:10px;border:1.5px solid #34508a;background:#13295e;color:#fff;font-family:inherit}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.photo{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#fff;border:1.5px dashed #34508a;border-radius:10px;padding:12px 14px;cursor:pointer;position:relative}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.browser{background:#fff;color:#0b1f4b;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.bar{background:#e9eef1;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{flex:1;margin-left:10px;background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;color:#3d5560;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
+.site{padding:28px 30px 26px;background:#f6faf8}
+.chip{background:#fff;border:1px solid #dbe7e3;border-radius:999px;padding:6px 12px;font-size:13px}
+.avatar{width:84px;height:84px;border-radius:50%;flex:0 0 84px}
+section{scroll-margin-top:20px}
+.sec{padding-top:80px;padding-bottom:80px}
+.h2{margin:10px 0 0;font-size:clamp(32px,4vw,46px);line-height:1.08}
+.pill{height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-family:inherit;cursor:pointer;border:1.5px solid #c9d8d3;background:#fff;color:#0b1f4b;font-weight:600}
+.pill.on{background:#0b1f4b;color:#fff;border-color:#0b1f4b;font-weight:700}
+.shot{border-radius:12px;border:1px solid #d6e2de;box-shadow:0 24px 48px rgba(11,31,75,.12);width:100%}
+.step{padding:10px 16px;border-radius:999px;font-size:14px;background:#fff;color:#3d5560;border:1px solid #dbe7e3}
+.step.on{background:#087a5b;color:#fff;border-color:#087a5b}
+.step.done{background:#dff1ea;color:#06603f;border-color:#dff1ea}
+.panel{flex:1 1 560px;min-width:0;background:#fff;border-radius:16px;border:1px solid #dbe7e3;padding:28px;min-height:340px}
+.panel h3{margin:6px 0 0;font-size:24px;font-weight:800}
+.panel .lab{margin:0;font-size:13px;font-weight:700;color:#087a5b}
+.med{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:10px;font-size:16px;color:#0b1f4b;background:#fff;border:1.5px solid #dbe7e3;cursor:pointer;font-family:inherit;width:100%}
+.med.on{background:#eaf6f1;border:2px solid #087a5b}
+.stat{flex:1 1 150px;background:#f3f8f6;border-radius:12px;padding:16px}
+.stat p{margin:0}
+.card3{flex:1 1 340px;border-radius:16px;padding:28px;background:#f3f8f6}
+.card3 h3{margin:8px 0 0;font-size:24px;font-weight:800}
+.card3 p.muted{margin:8px 0 0;font-size:15px;line-height:1.55}
+.price{flex:1 1 280px;background:#13295e;border-radius:16px;padding:26px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+<div class="logo-chip"><img src="assets/logo.webp" alt="Medically — Complete Digital Solution for Clinics" style="height:44px;width:auto"></div>
+<nav><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div style="flex:1 1 400px;min-width:0">
+<p class="kick" style="color:#7fd8b4">TRY IT NOW · FREE WITH EVERY PLAN</p>
+<h1 class="disp">Your clinic, online in 10 seconds.</h1>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#c9d4e8">Type your clinic's name and watch your website appear. Every Medically clinic gets it free — along with the software that runs your queue, prescriptions, pharmacy and accounts.</p>
+<div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;max-width:460px">
+<label class="field">Clinic name<input id="f-clinic" value="Sri Murugan Clinic"></label>
+<div class="row"><label class="field">Doctor's name<input id="f-doctor" value="Dr. R. Kumar"></label><label class="field" style="flex:1 1 140px">Qualification<input id="f-qual" value="MBBS, MD"></label></div>
+<div class="row"><label class="field">Speciality<select id="f-spec"></select></label><label class="field" style="flex:1 1 140px">Town<input id="f-town" value="Chidambaram"></label></div>
+<label class="field">Consultation timings<input id="f-time" value="Mon–Sat · 9 AM–1 PM, 5–9 PM"></label>
+<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="photo-label">Add the doctor's photo</span><input id="f-photo" type="file" accept="image/*"></label>
+</div>
+</div>
+<div style="flex:1 1 560px;min-width:0">
+<div class="browser">
+<div class="bar"><span class="dot" style="background:#f2685f"></span><span class="dot" style="background:#f5bd4f"></span><span class="dot" style="background:#5ac05a"></span>
+<div class="url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b id="p-slug" style="color:#0b1f4b"></b>.getmedically.in</span></div></div>
+<div class="site">
+<div style="display:flex;align-items:center;gap:12px"><div id="p-initial" style="width:46px;height:46px;border-radius:12px;background:#087a5b;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center"></div>
+<div><p id="p-clinic" style="margin:0;font-size:20px;font-weight:800"></p><p id="p-sub" class="muted" style="margin:2px 0 0;font-size:13px"></p></div></div>
+<h2 id="p-tag" class="disp" style="margin:22px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.5px"></h2>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:16px">
+<img id="p-photo" class="avatar hidden" alt="Doctor's photo" style="object-fit:cover;border:3px solid #dff1ea">
+<div id="p-init2" class="avatar" style="background:#dff1ea;color:#06603f;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center"></div>
+<div style="flex:1 1 200px;min-width:0"><p id="p-doc" style="margin:0;font-size:18px;font-weight:800"></p><p id="p-qual" class="muted" style="margin:2px 0 0;font-size:14px"></p>
+<p style="margin:8px 0 0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#06603f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="p-time"></span></p></div></div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:700"><span style="background:#087a5b;color:#fff;padding:10px 16px;border-radius:9px">Call now</span><span style="background:#25d366;color:#0b1f4b;padding:10px 16px;border-radius:9px">WhatsApp</span><span style="background:#fff;border:1.5px solid #c9d8d3;padding:9px 16px;border-radius:9px">Directions</span></div>
+<p class="kick" style="margin-top:22px;font-size:12px;letter-spacing:1px">SERVICES</p>
+<div id="p-services" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"></div>
+</div></div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px"><a class="btn btn-mint" href="#demo">Claim this website →</a><span style="font-size:14px;color:#c9d4e8">Free with Medically · Google profile setup included</span></div>
+</div>
+</div></section>
+
+<section id="day"><div class="wrap sec">
+<p class="kick">A DAY AT YOUR CLINIC</p>
+<h2 class="h2 disp" style="max-width:760px">From opening the shutter to checking the numbers at home.</h2>
+<div id="hours" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:8px"></div>
+<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto">
+<svg width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="Clock"><circle cx="100" cy="100" r="92" fill="#f3f8f6" stroke="#0b1f4b" stroke-width="6"/><g id="ticks"></g>
+<line id="hh" x1="100" y1="100" x2="100" y2="54" stroke="#0b1f4b" stroke-width="8" stroke-linecap="round" style="transition:transform .6s ease;transform-origin:100px 100px"/>
+<line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#087a5b" stroke-width="5" stroke-linecap="round" style="transition:transform .6s ease;transform-origin:100px 100px"/><circle cx="100" cy="100" r="7" fill="#087a5b"/></svg>
+<p id="d-time" class="disp" style="margin:0;font-size:34px;letter-spacing:0"></p>
+<div style="display:flex;gap:8px"><button id="d-prev" class="pill" aria-label="Earlier" style="width:46px;height:46px;padding:0;font-size:18px">←</button><button id="d-next" class="btn btn-green" style="height:46px;padding:0 20px;font-size:15px;border-radius:999px">Next moment →</button></div>
+</div>
+<div style="flex:1 1 520px;min-width:0">
+<p id="d-role" style="margin:0;display:inline-block;background:#dff1ea;color:#06603f;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px"></p>
+<h3 id="d-title" style="margin:12px 0 0;font-size:30px;line-height:1.2;font-weight:800"></h3>
+<p id="d-text" class="muted" style="margin:8px 0 0;font-size:17px;line-height:1.55;max-width:620px"></p>
+<img id="d-img" class="shot" style="margin-top:20px" alt="">
+</div></div>
+</div></section>
+
+<section id="try" style="background:#f3f8f6"><div class="wrap sec">
+<p class="kick">TRY IT IN 60 SECONDS</p>
+<h2 class="h2 disp">Run one patient through your clinic.</h2>
+<p class="muted" style="margin:12px 0 0;font-size:17px">Four clicks: front desk, doctor, pharmacy, owner. Watch the stock and the dashboard update.</p>
+<div id="steps" style="margin-top:30px;display:flex;flex-wrap:wrap;gap:10px"></div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div class="panel">
+<div id="s0"><p class="lab">FRONT DESK</p><h3>A patient walks in</h3>
+<label class="field" style="margin-top:18px;max-width:360px;color:#3d5560">Patient name<input id="t-patient" value="Ravi Kumar" style="background:#fff;color:#0b1f4b;border-color:#c9d8d3"></label>
+<button id="b-token" class="btn btn-green" style="margin-top:18px">Give token →</button></div>
+<div id="s1" class="hidden"><p class="lab" id="s1-lab"></p><h3>Pick the medicines to prescribe</h3><div id="meds" style="margin-top:16px;display:flex;flex-direction:column;gap:10px"></div><button id="b-rx" class="btn btn-green" style="margin-top:18px">Send to pharmacy →</button></div>
+<div id="s2" class="hidden"><p class="lab">PHARMACY · FROM THE PRESCRIPTION, NO RE-TYPING</p><h3 id="s2-h"></h3><div id="bill" style="margin-top:14px"></div><button id="b-bill" class="btn btn-green" style="margin-top:8px">Save bill &amp; deduct stock →</button></div>
+<div id="s3" class="hidden"><p class="lab">OWNER · LIVE DASHBOARD</p><h3>Done. Everything already adds up.</h3>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px"><div class="stat"><p class="muted" style="font-size:13px">Patients today</p><p id="k-pat" style="font-size:30px;font-weight:800;margin-top:4px"></p></div><div class="stat"><p class="muted" style="font-size:13px">Pharmacy sales</p><p id="k-sales" style="font-size:30px;font-weight:800;margin-top:4px"></p></div><div class="stat"><p class="muted" style="font-size:13px">Expected cash</p><p id="k-cash" style="font-size:30px;font-weight:800;margin-top:4px"></p></div></div>
+<p id="k-low" class="hidden" style="margin:14px 0 0;background:#fff4e0;color:#7a4b00;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600"></p>
+<button id="b-next" class="btn btn-line" style="margin-top:18px">Next patient ↺</button></div>
+</div>
+<div style="flex:0 1 340px;min-width:0;background:#0b1f4b;color:#fff;border-radius:16px;padding:26px">
+<p class="kick" style="color:#7fd8b4;font-size:13px;letter-spacing:1px">COUNTER STOCK · LIVE</p>
+<div id="stock" style="margin-top:14px;display:flex;flex-direction:column;gap:14px"></div>
+<p style="margin:22px 0 0;font-size:14px;line-height:1.5;color:#c9d4e8">In the real system this is your main store and counter, by batch and expiry — and the end-of-day refill is worked out for you.</p>
+</div></div>
+</div></section>
+
+<section><div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:20px">
+<div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">RUN IT YOUR WAY</p><h3>Cloud, your own server, or offline</h3><p class="muted">Hosted by us in India, installed on a clinic computer with outside access by static IP, or used only on your clinic network.</p></div>
+<div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">LIVE IN ABOUT A WEEK</p><h3>We do the setup</h3><p class="muted">Free demo, we load your medicines, fees and staff, one training session per role, and we stay on call the first week.</p></div>
+<div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">OUR FIRST CLINIC</p><h3>Live at ASM Cancer &amp; Skin Clinic</h3><p class="muted">Running its queue, prescriptions, pharmacy and accounts on Medically from December 2026.</p></div>
+</div></section>
+
+<section id="pricing" style="background:#0b1f4b;color:#fff"><div class="wrap" style="padding-top:72px;padding-bottom:72px">
+<h2 class="disp" style="margin:0;font-size:42px">Simple, honest pricing</h2>
+<p style="margin:10px 0 0;font-size:17px;color:#c9d4e8">Every module in every plan. Hosting, backups, updates, maintenance and your clinic website included.</p>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:18px">
+<div class="price"><p style="margin:0;font-size:20px;font-weight:800">Starter</p><p style="margin:2px 0 0;font-size:14px;color:#c9d4e8">1 doctor, 3 staff logins</p><p style="margin:16px 0 0;font-size:38px;font-weight:800">₹14,999<span style="font-size:15px;font-weight:600;color:#c9d4e8"> /year</span></p><p style="margin:2px 0 0;font-size:14px;color:#c9d4e8">Setup ₹5,000</p></div>
+<div class="price" style="background:#fff;color:#0b1f4b;border:3px solid #2fbf86"><p style="margin:0;font-size:20px;font-weight:800">Clinic <span style="font-size:12px;background:#087a5b;color:#fff;padding:3px 8px;border-radius:99px;vertical-align:3px">MOST POPULAR</span></p><p class="muted" style="margin:2px 0 0;font-size:14px">Up to 3 doctors, 8 staff logins</p><p style="margin:16px 0 0;font-size:38px;font-weight:800">₹29,999<span class="muted" style="font-size:15px;font-weight:600"> /year</span></p><p class="muted" style="margin:2px 0 0;font-size:14px">Setup ₹10,000</p></div>
+<div class="price"><p style="margin:0;font-size:20px;font-weight:800">Clinic Plus</p><p style="margin:2px 0 0;font-size:14px;color:#c9d4e8">Up to 6 doctors, unlimited staff</p><p style="margin:16px 0 0;font-size:38px;font-weight:800">₹54,999<span style="font-size:15px;font-weight:600;color:#c9d4e8"> /year</span></p><p style="margin:2px 0 0;font-size:14px;color:#c9d4e8">Setup ₹20,000</p></div>
+</div>
+<p style="margin:18px 0 0;font-size:14px;color:#c9d4e8">Founding clinic offer: setup fee waived on annual plans, price locked for 2 years · 30-day refund after go-live · Cloud prices, excluding GST</p>
+</div></section>
+
+<section id="demo" style="background:#087a5b;color:#fff"><div class="wrap" style="max-width:900px;padding-top:72px;padding-bottom:72px;text-align:center">
+<h2 class="disp" style="margin:0;font-size:clamp(32px,4vw,44px);line-height:1.1">See it running with your own medicines.</h2>
+<p style="margin:12px 0 0;font-size:18px;color:#dff1ea">A free 30-minute demo at your clinic or online.</p>
+<div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn" style="background:#fff;color:#06603f" href="https://wa.me/918438196257?text=Hi%2C%20I%27d%20like%20a%20Medically%20demo">WhatsApp 84381 96257</a><a class="btn" style="color:#fff;border:1.5px solid #9fe0c4" href="mailto:getmedically@gmail.com">getmedically@gmail.com</a></div>
+</div></section>
+
+<footer><div class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#5a6f78">
+<img src="assets/logo.webp" alt="Medically" style="height:40px;width:auto"><span>© 2026 Medically · getmedically.in</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const SPECS={
+ 'General Physician':['Caring for your family’s health',['Fever & infections','Diabetes & BP care','Health check-ups','Vaccinations']],
+ 'Skin (Dermatology)':['Healthy skin and hair, close to home',['Acne & pigmentation','Hair fall','Allergies & eczema','Skin procedures']],
+ 'Dental':['Gentle dental care for all ages',['Root canal','Braces','Cleaning & whitening','Implants']],
+ 'Child care (Paediatrics)':['Care for your little ones',['Newborn care','Vaccinations','Growth check-ups','Fever & infections']],
+ 'Women’s health (Gynaecology)':['Care at every stage of life',['Pregnancy care','Check-ups & scans','PCOS care','Family planning']],
+ 'Bones & joints (Orthopaedics)':['Back on your feet, sooner',['Fractures','Joint pain','Sports injuries','Physiotherapy']],
+ 'Cancer & Skin':['Specialist cancer and skin care',['Cancer consultation','Chemotherapy care','Skin treatments','Follow-up care']]};
+Object.keys(SPECS).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k;$('f-spec').appendChild(o)});
+let photo='';
+function initials(n){return (n||'').replace(/^dr\.?\s*/i,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(-2).join('').toUpperCase()||'DR'}
+function preview(){
+ const c=$('f-clinic').value||'Your Clinic',sp=SPECS[$('f-spec').value];
+ $('p-slug').textContent=(c.toLowerCase().replace(/[^a-z0-9]/g,'')||'yourclinic');
+ $('p-initial').textContent=c.trim().charAt(0).toUpperCase();
+ $('p-clinic').textContent=c;$('p-sub').textContent=$('f-spec').value+' · '+$('f-town').value;
+ $('p-tag').textContent=sp[0];$('p-doc').textContent=$('f-doctor').value;
+ $('p-qual').textContent=$('f-qual').value+' · '+$('f-spec').value;$('p-time').textContent=$('f-time').value;
+ $('p-init2').textContent=initials($('f-doctor').value);
+ $('p-photo').classList.toggle('hidden',!photo);$('p-init2').classList.toggle('hidden',!!photo);if(photo)$('p-photo').src=photo;
+ $('p-services').innerHTML='';sp[1].forEach(s=>{const e=document.createElement('span');e.className='chip';e.textContent=s;$('p-services').appendChild(e)});
+}
+['f-clinic','f-doctor','f-qual','f-town','f-time'].forEach(i=>$(i).addEventListener('input',preview));$('f-spec').addEventListener('change',preview);
+$('f-photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photo=r.result;$('photo-label').textContent='Photo added — tap to change';preview()};r.readAsDataURL(f)});
+preview();
+
+const HOURS=[
+ ['8:45 AM',8,45,'FRONT DESK','Doors open. Tokens, not crowds.','Walk-ins and phone bookings get a token. The waiting-room TV shows who is being seen and who is next.','queue'],
+ ['9:10 AM',9,10,'DOCTOR','Write the prescription once.','Vitals, diagnosis and medicines on one form, with live counter stock beside each medicine. It prints on your letterhead and goes straight to the pharmacy.','doctor'],
+ ['9:14 AM',9,14,'PHARMACY','Billed in seconds, no re-typing.','The pharmacist opens the prescription, sees the quantities and saves the bill. Stock comes off the counter immediately.','pharmacy'],
+ ['1:30 PM',13,30,'PHARMACY','Stock you can trust, by batch and expiry.','Main store and counter side by side. Low stock and expiring batches are flagged long before they become a problem.','stock'],
+ ['8:30 PM',20,30,'ACCOUNTS','The cash drawer matches. Tonight.','Count the drawer by notes and coins. Medically shows the expected cash and records any difference with a reason.','cash'],
+ ['10:00 PM',22,0,'DOCTOR, AT HOME','The whole clinic, on your phone.','Patients, consultation and pharmacy revenue, expenses and stock value — from real bills, not a register.','dashboard']];
+let hour=0,turns=0;
+for(let i=0;i<12;i++){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',100);l.setAttribute('y1',16);l.setAttribute('x2',100);l.setAttribute('y2',28);l.setAttribute('stroke','#0b1f4b');l.setAttribute('stroke-width',4);l.setAttribute('stroke-linecap','round');l.setAttribute('transform','rotate('+i*30+' 100 100)');$('ticks').appendChild(l)}
+HOURS.forEach((h,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=h[0];b.onclick=()=>showHour(i);$('hours').appendChild(b)});
+function showHour(i){hour=i;const h=HOURS[i];
+ [...$('hours').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('hh').style.transform='rotate('+(((h[1]%12)+h[2]/60)*30)+'deg)';$('mh').style.transform='rotate('+(h[2]*6)+'deg)';
+ $('d-time').textContent=h[0];$('d-role').textContent=h[3];$('d-title').textContent=h[4];$('d-text').textContent=h[5];
+ $('d-img').src='assets/'+h[6]+'.webp';$('d-img').alt=h[4];}
+$('d-prev').onclick=()=>showHour((hour+HOURS.length-1)%HOURS.length);$('d-next').onclick=()=>showHour((hour+1)%HOURS.length);
+showHour(0);
+
+const MEDS=[['Paracetamol 500mg',10,2],['Cetirizine 10mg',5,3],['Amoxicillin 500mg',10,9]];
+let step=0,token=7,picked=[true,true,false],stock=[120,45,12],pat=23,sales=8420;
+const LABELS=['Front desk','Doctor','Pharmacy','Owner'];
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+function render(){
+ $('steps').innerHTML='';LABELS.forEach((l,i)=>{const d=document.createElement('div');d.className='step'+(i===step?' on':i<step?' done':'');d.innerHTML='<b>'+(i+1)+'</b> '+l;$('steps').appendChild(d)});
+ for(let i=0;i<4;i++)$('s'+i).classList.toggle('hidden',i!==step);
+ const p=$('t-patient').value||'Patient';
+ $('s1-lab').textContent='DOCTOR · TOKEN #'+token+' · '+p;
+ $('meds').innerHTML='';MEDS.forEach((m,i)=>{const b=document.createElement('button');b.className='med'+(picked[i]?' on':'');b.innerHTML='<span>'+(picked[i]?'☑':'☐')+' '+m[0]+' × '+m[1]+'</span><span class="muted" style="font-size:13px">Counter stock: '+stock[i]+'</span>';b.onclick=()=>{picked[i]=!picked[i];render()};$('meds').appendChild(b)});
+ $('s2-h').textContent='Bill for '+p;
+ let tot=0;$('bill').innerHTML='';MEDS.forEach((m,i)=>{if(!picked[i])return;const a=m[1]*m[2];tot+=a;const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #dbe7e3;font-size:15px';d.innerHTML='<span>'+m[0]+' × '+m[1]+'</span><b>'+inr(a)+'</b>';$('bill').appendChild(d)});
+ const t=document.createElement('div');t.style.cssText='display:flex;justify-content:space-between;padding:12px 0;font-size:18px;font-weight:800';t.innerHTML='<span>Total</span><span>'+inr(tot)+'</span>';$('bill').appendChild(t);
+ $('k-pat').textContent=pat;$('k-sales').textContent=inr(sales);$('k-cash').textContent=inr(sales);
+ const low=MEDS.filter((m,i)=>stock[i]<10).map(m=>m[0]);$('k-low').classList.toggle('hidden',!low.length);$('k-low').textContent='Refill alert: '+low.join(', ')+' is low on the counter. It’s on tonight’s refill list.';
+ $('stock').innerHTML='';MEDS.forEach((m,i)=>{const d=document.createElement('div');d.innerHTML='<div style="display:flex;justify-content:space-between;font-size:14px"><span>'+m[0]+'</span><b>'+stock[i]+'</b></div><div style="margin-top:6px;height:8px;background:#23386e;border-radius:99px"><div style="height:8px;border-radius:99px;transition:width .6s;width:'+Math.min(100,Math.round(stock[i]/120*100))+'%;background:'+(stock[i]<10?'#f5a524':'#2fbf86')+'"></div></div>';$('stock').appendChild(d)});
+ window._tot=tot;}
+$('b-token').onclick=()=>{step=1;render()};
+$('b-rx').onclick=()=>{if(!picked.some(Boolean))return;step=2;render()};
+$('b-bill').onclick=()=>{MEDS.forEach((m,i)=>{if(picked[i])stock[i]=Math.max(0,stock[i]-m[1])});pat++;sales+=window._tot;step=3;render()};
+$('b-next').onclick=()=>{step=0;token++;$('t-patient').value='Meena S';picked=[true,false,true];render()};
+$('t-patient').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
