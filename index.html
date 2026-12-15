@@ -109,6 +109,7 @@ section{scroll-margin-top:20px}
 <div class="row"><label class="field">Speciality<select id="f-spec"></select></label><label class="field" style="flex:1 1 140px">Town<input id="f-town" value="Chidambaram"></label></div>
 <label class="field">Consultation timings<input id="f-time" value="Mon–Sat · 9 AM–1 PM, 5–9 PM"></label>
 <label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="photo-label">Add the doctor's photo</span><input id="f-photo" type="file" accept="image/*"></label>
+<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="8.5" cy="8.5" r="1.2"/></svg><span id="logo-label">Add the clinic's logo</span><input id="f-logo" type="file" accept="image/*"></label>
 </div>
 </div>
 <div style="flex:1 1 560px;min-width:0">
@@ -116,7 +117,7 @@ section{scroll-margin-top:20px}
 <div class="bar"><span class="dot" style="background:#f2685f"></span><span class="dot" style="background:#f5bd4f"></span><span class="dot" style="background:#5ac05a"></span>
 <div class="url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b id="p-slug" style="color:#0b1f4b"></b>.getmedically.in</span></div></div>
 <div class="site">
-<div style="display:flex;align-items:center;gap:12px"><div id="p-initial" style="width:46px;height:46px;border-radius:12px;background:#087a5b;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center"></div>
+<div style="display:flex;align-items:center;gap:12px"><img id="p-logo" class="hidden" alt="Clinic logo" style="height:52px;max-width:140px;width:auto;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1px solid #dbe7e3"><div id="p-initial" style="width:46px;height:46px;border-radius:12px;background:#087a5b;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center"></div>
 <div><p id="p-clinic" style="margin:0;font-size:20px;font-weight:800"></p><p id="p-sub" class="muted" style="margin:2px 0 0;font-size:13px"></p></div></div>
 <h2 id="p-tag" class="disp" style="margin:22px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.5px"></h2>
 <div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:16px">
@@ -224,7 +225,7 @@ const SPECS={
  'Bones & joints (Orthopaedics)':['Back on your feet, sooner',['Fractures','Joint pain','Sports injuries','Physiotherapy']],
  'Cancer & Skin':['Specialist cancer and skin care',['Cancer consultation','Chemotherapy care','Skin treatments','Follow-up care']]};
 Object.keys(SPECS).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k;$('f-spec').appendChild(o)});
-let photo='';
+let photo='',logo='';
 function initials(n){return (n||'').replace(/^dr\.?\s*/i,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(-2).join('').toUpperCase()||'DR'}
 function preview(){
  const c=$('f-clinic').value||'Your Clinic',sp=SPECS[$('f-spec').value];
@@ -234,11 +235,12 @@ function preview(){
  $('p-tag').textContent=sp[0];$('p-doc').textContent=$('f-doctor').value;
  $('p-qual').textContent=$('f-qual').value+' · '+$('f-spec').value;$('p-time').textContent=$('f-time').value;
  $('p-init2').textContent=initials($('f-doctor').value);
- $('p-photo').classList.toggle('hidden',!photo);$('p-init2').classList.toggle('hidden',!!photo);if(photo)$('p-photo').src=photo;
+ $('p-photo').classList.toggle('hidden',!photo);$('p-logo').classList.toggle('hidden',!logo);$('p-initial').classList.toggle('hidden',!!logo);if(logo)$('p-logo').src=logo;$('p-init2').classList.toggle('hidden',!!photo);if(photo)$('p-photo').src=photo;
  $('p-services').innerHTML='';sp[1].forEach(s=>{const e=document.createElement('span');e.className='chip';e.textContent=s;$('p-services').appendChild(e)});
 }
 ['f-clinic','f-doctor','f-qual','f-town','f-time'].forEach(i=>$(i).addEventListener('input',preview));$('f-spec').addEventListener('change',preview);
 $('f-photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photo=r.result;$('photo-label').textContent='Photo added — tap to change';preview()};r.readAsDataURL(f)});
+$('f-logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logo=r.result;$('logo-label').textContent='Logo added \u2014 tap to change';preview()};r.readAsDataURL(f)});
 preview();
 
 const HOURS=[
