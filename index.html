@@ -185,8 +185,9 @@ section{scroll-margin-top:20px}
 
 <section id="video" style="background:#f3f8f6"><div class="wrap sec" style="text-align:center">
 <p class="kick">SEE IT IN ONE MINUTE</p>
-<h2 class="h2 disp" style="max-width:820px;margin-left:auto;margin-right:auto">Your whole clinic, explained in 60 seconds.</h2>
-<p class="muted" style="margin:12px auto 0;font-size:17px;max-width:640px">The queue, the doctor, the pharmacy and the owner's dashboard — and how fast you can go live.</p>
+<h2 class="h2 disp" style="max-width:820px;margin-left:auto;margin-right:auto">One clinic. One day. Two very different stories.</h2>
+<p class="muted" style="margin:12px auto 0;font-size:17px;max-width:640px">Watch Dr. Priya's day on paper — then the same day with Medically. Or see the 1-minute product overview.</p>
+<div id="vtabs" style="margin-top:26px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" class="pill on" data-m="story">A day at the clinic (story)</button><button type="button" class="pill" data-m="overview">1-minute overview</button></div>
 <div id="vbox" style="margin:36px auto 0;max-width:1000px;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(11,31,75,.18);border:1px solid #d6e2de;background:#fff">
 <video id="explainer" controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="Medically explainer video"></video>
 </div>
@@ -415,8 +416,10 @@ render();
 <script>
 (function(){const v=document.getElementById('explainer'),box=document.getElementById('vbox');
 const mq=window.matchMedia('(max-width: 700px)');let cur='';
-function pick(){const vert=mq.matches,src=vert?'assets/medically-explainer-vertical.mp4':'assets/medically-explainer.mp4';
- if(src===cur)return;cur=src;v.poster=vert?'assets/video-poster-vertical.webp':'assets/video-poster.webp';v.src=src;box.style.maxWidth=vert?'420px':'1000px';}
+let mode='story';
+function pick(){const vert=mq.matches;const base=mode==='story'?'assets/medically-story':'assets/medically-explainer';const src=base+(vert?'-vertical':'')+'.mp4';
+ if(src===cur)return;cur=src;v.poster=mode==='story'?(vert?'assets/story-poster-vertical.webp':'assets/story-poster.webp'):(vert?'assets/video-poster-vertical.webp':'assets/video-poster.webp');v.src=src;box.style.maxWidth=vert?'420px':'1000px';}
+document.querySelectorAll('#vtabs .pill').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#vtabs .pill').forEach(x=>x.classList.toggle('on',x===b));pick();v.play&&v.play().catch(()=>{});});
 pick();(mq.addEventListener?mq.addEventListener('change',pick):mq.addListener(pick));})();
 </script>
 <script>
