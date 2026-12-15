@@ -68,6 +68,27 @@ section{scroll-margin-top:20px}
 .card3 p.muted{margin:8px 0 0;font-size:15px;line-height:1.55}
 .price{flex:1 1 280px;background:#13295e;border-radius:16px;padding:26px}
 .hidden{display:none!important}
+.role2,.swipe-hint{display:none}
+@media (max-width:700px){
+ .hours{flex-wrap:nowrap!important;overflow-x:auto;margin-left:-24px;margin-right:-24px;padding:0 24px 6px;scrollbar-width:none}
+ .hours::-webkit-scrollbar{display:none}
+ .hours .pill{flex:0 0 auto}
+ .dclock{flex-direction:row!important;width:100%;gap:14px!important;margin:0!important;position:sticky;top:0;background:#fff;z-index:5;padding:10px 0;border-bottom:1px solid #e3ebe8}
+ .clocksvg{width:72px;height:72px;flex:0 0 72px}
+ .dmeta{flex:1;min-width:0}
+ .dmeta #d-time{font-size:26px!important}
+ .role2{display:block;margin:2px 0 0;font-size:12px;font-weight:700;color:#06603f;letter-spacing:.5px}
+ .dclock .pill,.dclock .btn{height:42px!important}
+ #d-next{padding:0 14px!important;font-size:0!important}
+ #d-next:after{content:"\2192";font-size:18px}
+ #day .wrap > div:last-child{gap:16px!important;margin-top:16px!important}
+ #d-role{display:none!important}
+ .dbody{display:flex;flex-direction:column}
+ .dbody h3{font-size:22px!important;margin-top:4px!important;order:1}
+ #d-img{order:2;margin-top:12px!important}
+ .swipe-hint{display:block;order:3;margin:6px 0 0;font-size:12px;color:#5a6f78;text-align:center}
+ #d-text{order:4;font-size:15px!important;margin-top:10px!important}
+}
 </style>
 </head>
 <body>
@@ -124,20 +145,21 @@ section{scroll-margin-top:20px}
 <section id="day"><div class="wrap sec">
 <p class="kick">A DAY AT YOUR CLINIC</p>
 <h2 class="h2 disp" style="max-width:760px">From opening the shutter to checking the numbers at home.</h2>
-<div id="hours" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:8px"></div>
+<div id="hours" class="hours" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:8px"></div>
 <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
-<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto">
-<svg width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="Clock"><circle cx="100" cy="100" r="92" fill="#f3f8f6" stroke="#0b1f4b" stroke-width="6"/><g id="ticks"></g>
+<div class="dclock" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto">
+<svg class="clocksvg" width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="Clock"><circle cx="100" cy="100" r="92" fill="#f3f8f6" stroke="#0b1f4b" stroke-width="6"/><g id="ticks"></g>
 <line id="hh" x1="100" y1="100" x2="100" y2="54" stroke="#0b1f4b" stroke-width="8" stroke-linecap="round" style="transition:transform .6s ease;transform-origin:100px 100px"/>
 <line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#087a5b" stroke-width="5" stroke-linecap="round" style="transition:transform .6s ease;transform-origin:100px 100px"/><circle cx="100" cy="100" r="7" fill="#087a5b"/></svg>
-<p id="d-time" class="disp" style="margin:0;font-size:34px;letter-spacing:0"></p>
+<div class="dmeta"><p id="d-time" class="disp" style="margin:0;font-size:34px;letter-spacing:0"></p><p id="d-role2" class="role2"></p></div>
 <div style="display:flex;gap:8px"><button id="d-prev" class="pill" aria-label="Earlier" style="width:46px;height:46px;padding:0;font-size:18px">←</button><button id="d-next" class="btn btn-green" style="height:46px;padding:0 20px;font-size:15px;border-radius:999px">Next moment →</button></div>
 </div>
-<div style="flex:1 1 520px;min-width:0">
+<div class="dbody" style="flex:1 1 520px;min-width:0">
 <p id="d-role" style="margin:0;display:inline-block;background:#dff1ea;color:#06603f;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px"></p>
 <h3 id="d-title" style="margin:12px 0 0;font-size:30px;line-height:1.2;font-weight:800"></h3>
 <p id="d-text" class="muted" style="margin:8px 0 0;font-size:17px;line-height:1.55;max-width:620px"></p>
 <img id="d-img" class="shot" style="margin-top:20px" alt="">
+<p class="swipe-hint">Swipe the screen or tap → for the next moment</p>
 </div></div>
 </div></section>
 
@@ -232,10 +254,12 @@ HOURS.forEach((h,i)=>{const b=document.createElement('button');b.className='pill
 function showHour(i){hour=i;const h=HOURS[i];
  [...$('hours').children].forEach((b,j)=>b.classList.toggle('on',j===i));
  $('hh').style.transform='rotate('+(((h[1]%12)+h[2]/60)*30)+'deg)';$('mh').style.transform='rotate('+(h[2]*6)+'deg)';
- $('d-time').textContent=h[0];$('d-role').textContent=h[3];$('d-title').textContent=h[4];$('d-text').textContent=h[5];
+ $('d-time').textContent=h[0];$('d-role').textContent=h[3];$('d-role2').textContent=h[3];$('d-title').textContent=h[4];$('d-text').textContent=h[5];
  $('d-img').src='assets/'+h[6]+'.webp';$('d-img').alt=h[4];}
 $('d-prev').onclick=()=>showHour((hour+HOURS.length-1)%HOURS.length);$('d-next').onclick=()=>showHour((hour+1)%HOURS.length);
 showHour(0);
+(function(){let x0=null;const im=$('d-img');im.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});im.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)showHour((hour+(dx<0?1:HOURS.length-1))%HOURS.length);x0=null});
+const _sh=showHour;showHour=function(i){_sh(i);const b=$('hours').children[i];if(b&&b.scrollIntoView&&window.innerWidth<=700)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};})();
 
 const MEDS=[['Paracetamol 500mg',10,2],['Cetirizine 10mg',5,3],['Amoxicillin 500mg',10,9]];
 let step=0,token=7,picked=[true,true,false],stock=[120,45,12],pat=23,sales=8420;
