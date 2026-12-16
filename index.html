@@ -141,13 +141,30 @@ section{scroll-margin-top:20px}
 @media (max-width:700px){.ba{height:380px}.ba-after{height:100%;object-fit:cover;object-position:28% top}.ledger{font-size:16px!important;padding:12px 10px 0 30px;line-height:24px;background:#fbf6e9 repeating-linear-gradient(#fbf6e9 0 23px,#a9c4e6 23px 24px)}.ledger:before{left:22px}.lr{grid-template-columns:1fr 2.4fr .7fr .7fr 1.1fr;gap:3px}.ba-tag{font-size:11px;padding:4px 9px}.qres{position:static}}
 @media (max-width:700px){nav a:not(.btn){display:none}header .wrap{flex-wrap:nowrap}.vtabs .pill{font-size:13px;padding:0 12px;height:38px}}
 .vtabs .pill{background:transparent;color:#c9d4e8;border-color:#5a74a8}.vtabs .pill.on{background:#fff;color:#0b1f4b;border-color:#fff}
+.fsearch{margin-top:26px;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #c9d8d3;border-radius:14px;padding:6px 16px;max-width:640px}
+.fsearch:focus-within{border-color:#087a5b}
+.fsearch input{flex:1;border:none;outline:none;font-size:17px;padding:10px 0;font-family:inherit;color:#0b1f4b;min-width:0}
+.fcount{font-size:13px;font-weight:700;color:#087a5b;white-space:nowrap}
+.fquick{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.fquick button{border:1px solid #dbe7e3;background:#f3f8f6;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#3d5560;cursor:pointer;font-family:inherit}
+.fgrid{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.fcard{background:#fbfdfc;border:1px solid #dbe7e3;border-radius:16px;padding:20px;transition:opacity .2s}
+.fcard.dim{opacity:.35}
+.fhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ficon{width:38px;height:38px;border-radius:10px;background:#dff1ea;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.fhead h3{margin:0;font-size:18px;font-weight:800}
+.fitem{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.4;padding:5px 6px;border-radius:8px;transition:background .2s,opacity .2s}
+.fitem:before{content:"\2713";color:#087a5b;font-weight:900;flex:0 0 14px}
+.fitem.hit{background:#dff1ea;font-weight:700}
+.fitem.miss{opacity:.35}
+.fnone{margin-top:20px;background:#fff4e0;border-radius:12px;padding:14px 18px;font-size:15px;color:#7a4b00;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
 <div class="logo-chip"><img src="assets/logo.webp" alt="Medically — Complete Digital Solution for Clinics" style="height:44px;width:auto"></div>
-<nav><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#website">Free website</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
+<nav><a href="#features">Features</a><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#website">Free website</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
 </div></header>
 
 <section id="video" class="hero" style="text-align:center"><div class="wrap" style="display:block;padding-top:56px;padding-bottom:72px">
@@ -159,6 +176,16 @@ section{scroll-margin-top:20px}
 <video id="explainer" controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="Medically explainer video"></video>
 </div>
 <div style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn btn-mint" href="#demo">Book a free demo →</a><a class="btn" style="background:transparent;color:#fff;border:1.5px solid #5a74a8" href="#try">Try it yourself</a><a class="btn" style="background:transparent;color:#fff;border:1.5px solid #5a74a8" href="https://wa.me/?text=See%20Medically%2C%20clinic%20%26%20pharmacy%20software%3A%20https%3A%2F%2Fgetmedically.in%2F%23video">Share on WhatsApp</a></div>
+</div></section>
+
+<section id="features"><div class="wrap sec">
+<p class="kick">EVERYTHING INCLUDED</p>
+<h2 class="h2 disp" style="max-width:860px">Does it do what my clinic needs? Check in 5 seconds.</h2>
+<p class="muted" style="margin:12px 0 0;font-size:17px;max-width:640px">Every feature below comes in every plan. Type what you're looking for.</p>
+<div class="fsearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="f-search" placeholder="Try: GST, expiry, payroll, token, thermal printer…" aria-label="Search features"><span id="f-count" class="fcount"></span></div>
+<div id="f-quick" class="fquick"></div>
+<div id="f-grid" class="fgrid"></div>
+<div id="f-none" class="fnone hidden"><b>Not listed?</b> Many clinics ask for small additions. <a id="f-ask" class="btn btn-green" style="margin-left:8px;padding:10px 16px;font-size:14px" href="#">Ask us on WhatsApp</a></div>
 </div></section>
 
 <section id="before"><div class="wrap sec">
@@ -502,6 +529,38 @@ function blob(cb){$('g-canvas').toBlob(cb,'image/png')}
 $('g-dl').onclick=()=>blob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=OCC[occ][0].replace(/\W+/g,'-')+'-greeting.png';a.click()});
 $('g-share').onclick=()=>blob(async b=>{const f=new File([b],'greeting.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:OCC[occ][1]})}catch(e){}}else{$('g-dl').click()}});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(card);card();
+})();
+</script>
+<script>
+(function(){
+const I={
+ desk:'<path d="M4 20h16M6 20V9h12v11M9 13h6"/>',doc:'<path d="M6 4v6a6 6 0 0 0 12 0V4"/><circle cx="18" cy="16" r="2"/><path d="M12 16v2a4 4 0 0 0 4 0"/>',
+ pharm:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 4h6v3H9zM12 10v6M9 13h6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+ staff:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11h5M18.5 8.5v5"/>',owner:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ safe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
+const F=[
+ ['Front desk','desk',['Appointments & walk-ins','Token queue','Waiting-room TV display ("Now serving")','Patient registration with unique ID (UHID)','Full visit history per patient','Search by name, UHID or phone']],
+ ['Doctor','doc',['Vitals: BP, pulse, temperature, weight','Complaints, diagnosis & notes','Prescriptions with live counter stock','Print on your own letterhead','Mark medicines to "buy outside"','Sends straight to the pharmacy']],
+ ['Pharmacy','pharm',['Pharmacy billing from the prescription','Walk-in pharmacy sales','Two-level stock: main store + counter','Batch & expiry tracking','Expired batches blocked from sale','End-of-day refill list','Receive stock & stock adjustments with reason','Thermal receipt printing']],
+ ['Billing & cash','cash',['Consultation billing','GST-inclusive prices (MRP)','Cash, UPI & card payments','Daily cash closing by notes & coins','Cancelled bills kept with reason','Expenses with receipts']],
+ ['Staff & payroll','staff',['Staff attendance','Leave & half days','Payroll from attendance','Salary slips','Role-based logins for each staff']],
+ ['Owner & reports','owner',['Live dashboard on your phone','20 ready reports','GST & HSN summaries','Sales by medicine','Pharmacy margin','Export to Excel']],
+ ['Safety & data','safe',['Full audit log of every change','Daily backups','Your data, exportable anytime','Data stored in India']],
+ ['Setup & extras','web',['Cloud, own server or offline','Works on computer, tablet & phone','Free clinic website','Google profile setup','WhatsApp/SMS reminders','Setup, data loading & training by us']]];
+const g=document.getElementById('f-grid'),s=document.getElementById('f-search'),cnt=document.getElementById('f-count'),none=document.getElementById('f-none');
+let total=0;
+F.forEach(([t,ic,items])=>{const c=document.createElement('div');c.className='fcard';c.innerHTML='<div class="fhead"><span class="ficon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[ic]+'</svg></span><h3></h3></div>';c.querySelector('h3').textContent=t;
+ items.forEach(x=>{const d=document.createElement('div');d.className='fitem';d.textContent=x;d.dataset.k=(t+' '+x).toLowerCase();c.appendChild(d);total++});g.appendChild(c)});
+const SYN={gst:'gst hsn mrp tax',expiry:'expiry expired batch',payroll:'payroll salary attendance leave',token:'token queue tv',printer:'thermal print letterhead',upi:'upi card cash payment',report:'report dashboard excel',stock:'stock store counter refill batch',bill:'bill billing',backup:'backup data audit',website:'website google'};
+function run(){const q=s.value.trim().toLowerCase();let hits=0;
+ const words=q?q.split(/\s+/).flatMap(w=>(SYN[w]||w).split(' ')):[];
+ g.querySelectorAll('.fcard').forEach(c=>{let any=false;c.querySelectorAll('.fitem').forEach(it=>{const m=!q||words.some(w=>w.length>1&&it.dataset.k.includes(w));it.classList.toggle('hit',!!q&&m);it.classList.toggle('miss',!!q&&!m);if(m){any=true;if(q)hits++}});c.classList.toggle('dim',!!q&&!any)});
+ cnt.textContent=q?(hits?'✓ '+hits+' included':'No match'):total+' features';
+ none.classList.toggle('hidden',!q||hits>0);
+ document.getElementById('f-ask').href='https://wa.me/918438196257?text='+encodeURIComponent('Hi, does Medically support: '+s.value);}
+s.addEventListener('input',run);
+['GST','Expiry','Payroll','Token','Thermal printer','Backup','UPI'].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{s.value=w;run()};document.getElementById('f-quick').appendChild(b)});
+run();
 })();
 </script>
 </body>
