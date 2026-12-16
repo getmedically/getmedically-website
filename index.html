@@ -139,59 +139,26 @@ section{scroll-margin-top:20px}
 .occ{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #c9d8d3;background:#fff;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;color:#0b1f4b}
 .occ.on{background:#0b1f4b;color:#fff;border-color:#0b1f4b}
 @media (max-width:700px){.ba{height:380px}.ba-after{height:100%;object-fit:cover;object-position:28% top}.ledger{font-size:16px!important;padding:12px 10px 0 30px;line-height:24px;background:#fbf6e9 repeating-linear-gradient(#fbf6e9 0 23px,#a9c4e6 23px 24px)}.ledger:before{left:22px}.lr{grid-template-columns:1fr 2.4fr .7fr .7fr 1.1fr;gap:3px}.ba-tag{font-size:11px;padding:4px 9px}.qres{position:static}}
+@media (max-width:700px){nav a:not(.btn){display:none}header .wrap{flex-wrap:nowrap}.vtabs .pill{font-size:13px;padding:0 12px;height:38px}}
+.vtabs .pill{background:transparent;color:#c9d4e8;border-color:#5a74a8}.vtabs .pill.on{background:#fff;color:#0b1f4b;border-color:#fff}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
 <div class="logo-chip"><img src="assets/logo.webp" alt="Medically — Complete Digital Solution for Clinics" style="height:44px;width:auto"></div>
-<nav><a href="#video">Video</a><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
+<nav><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#website">Free website</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
 </div></header>
 
-<section class="hero"><div class="wrap">
-<div style="flex:1 1 400px;min-width:0">
-<p class="kick" style="color:#7fd8b4">TRY IT NOW · FREE WITH EVERY PLAN</p>
-<h1 class="disp">Your clinic, online in 10 seconds.</h1>
-<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#c9d4e8">Type your clinic's name and watch your website appear. Every Medically clinic gets it free — along with the software that runs your queue, prescriptions, pharmacy and accounts.</p>
-<div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;max-width:460px">
-<label class="field">Clinic name<input id="f-clinic" value="Sri Murugan Clinic"></label>
-<div class="row"><label class="field">Doctor's name<input id="f-doctor" value="Dr. R. Kumar"></label><label class="field" style="flex:1 1 140px">Qualification<input id="f-qual" value="MBBS, MD"></label></div>
-<div class="row"><label class="field">Speciality<select id="f-spec"></select></label><label class="field" style="flex:1 1 140px">Town<input id="f-town" value="Chidambaram"></label></div>
-<label class="field">Consultation timings<input id="f-time" value="Mon–Sat · 9 AM–1 PM, 5–9 PM"></label>
-<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="photo-label">Add the doctor's photo</span><input id="f-photo" type="file" accept="image/*"></label>
-<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="8.5" cy="8.5" r="1.2"/></svg><span id="logo-label">Add the clinic's logo</span><input id="f-logo" type="file" accept="image/*"></label>
-</div>
-</div>
-<div style="flex:1 1 560px;min-width:0">
-<div class="browser">
-<div class="bar"><span class="dot" style="background:#f2685f"></span><span class="dot" style="background:#f5bd4f"></span><span class="dot" style="background:#5ac05a"></span>
-<div class="url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b id="p-slug" style="color:#0b1f4b"></b>.getmedically.in</span></div></div>
-<div class="site">
-<div style="display:flex;align-items:center;gap:12px"><img id="p-logo" class="hidden" alt="Clinic logo" style="height:52px;max-width:140px;width:auto;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1px solid #dbe7e3"><div id="p-initial" style="width:46px;height:46px;border-radius:12px;background:#087a5b;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center"></div>
-<div><p id="p-clinic" style="margin:0;font-size:20px;font-weight:800"></p><p id="p-sub" class="muted" style="margin:2px 0 0;font-size:13px"></p></div></div>
-<h2 id="p-tag" class="disp" style="margin:22px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.5px"></h2>
-<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:16px">
-<img id="p-photo" class="avatar hidden" alt="Doctor's photo" style="object-fit:cover;border:3px solid #dff1ea">
-<div id="p-init2" class="avatar" style="background:#dff1ea;color:#06603f;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center"></div>
-<div style="flex:1 1 200px;min-width:0"><p id="p-doc" style="margin:0;font-size:18px;font-weight:800"></p><p id="p-qual" class="muted" style="margin:2px 0 0;font-size:14px"></p>
-<p style="margin:8px 0 0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#06603f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="p-time"></span></p></div></div>
-<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:700"><span style="background:#087a5b;color:#fff;padding:10px 16px;border-radius:9px">Call now</span><span style="background:#25d366;color:#0b1f4b;padding:10px 16px;border-radius:9px">WhatsApp</span><span style="background:#fff;border:1.5px solid #c9d8d3;padding:9px 16px;border-radius:9px">Directions</span></div>
-<p class="kick" style="margin-top:22px;font-size:12px;letter-spacing:1px">SERVICES</p>
-<div id="p-services" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"></div>
-</div></div>
-<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px"><a class="btn btn-mint" href="#demo">Claim this website →</a><span style="font-size:14px;color:#c9d4e8">Free with Medically · Google profile setup included</span></div>
-</div>
-</div></section>
-
-<section id="video" style="background:#f3f8f6"><div class="wrap sec" style="text-align:center">
-<p class="kick">SEE IT IN ONE MINUTE</p>
-<h2 class="h2 disp" style="max-width:820px;margin-left:auto;margin-right:auto">One clinic. One day. Two very different stories.</h2>
-<p class="muted" style="margin:12px auto 0;font-size:17px;max-width:640px">Watch Dr. Priya's day on paper — then the same day with Medically. Or see the 1-minute product overview.</p>
-<div id="vtabs" style="margin-top:26px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" class="pill on" data-m="story">A day at the clinic (story)</button><button type="button" class="pill" data-m="overview">1-minute overview</button></div>
+<section id="video" class="hero" style="text-align:center"><div class="wrap" style="display:block;padding-top:56px;padding-bottom:72px">
+<p class="kick" style="color:#7fd8b4">CLINIC &amp; PHARMACY SOFTWARE &middot; LIVE IN ABOUT A WEEK</p>
+<h1 class="disp" style="margin:12px auto 0;max-width:900px;font-size:clamp(38px,5.2vw,64px);line-height:1.04">Run your clinic and pharmacy from one screen.</h1>
+<p style="margin:16px auto 0;font-size:18px;line-height:1.55;max-width:680px;color:#c9d4e8">Queue, prescriptions, pharmacy stock, cash closing and payroll in one simple system. Watch one clinic day on paper — then the same day with Medically.</p>
+<div id="vtabs" class="vtabs" style="margin-top:26px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" class="pill on" data-m="story">A day at the clinic (story)</button><button type="button" class="pill" data-m="overview">1-minute overview</button></div>
 <div id="vbox" style="margin:36px auto 0;max-width:1000px;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(11,31,75,.18);border:1px solid #d6e2de;background:#fff">
 <video id="explainer" controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="Medically explainer video"></video>
 </div>
-<div style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn btn-green" href="#try">Try it yourself →</a><a class="btn btn-line" href="https://wa.me/?text=See%20Medically%2C%20clinic%20%26%20pharmacy%20software%3A%20https%3A%2F%2Fgetmedically.in%2F%23video">Share on WhatsApp</a></div>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn btn-mint" href="#demo">Book a free demo →</a><a class="btn" style="background:transparent;color:#fff;border:1.5px solid #5a74a8" href="#try">Try it yourself</a><a class="btn" style="background:transparent;color:#fff;border:1.5px solid #5a74a8" href="https://wa.me/?text=See%20Medically%2C%20clinic%20%26%20pharmacy%20software%3A%20https%3A%2F%2Fgetmedically.in%2F%23video">Share on WhatsApp</a></div>
 </div></section>
 
 <section id="before"><div class="wrap sec">
@@ -239,30 +206,6 @@ section{scroll-margin-top:20px}
 </div></div>
 </div></section>
 
-<section id="tv" style="background:#0b1f4b;color:#fff"><div class="wrap sec">
-<p class="kick" style="color:#7fd8b4">YOUR WAITING-ROOM TV</p>
-<h2 class="h2 disp">See your clinic's queue on the big screen.</h2>
-<p style="margin:12px 0 0;font-size:17px;color:#c9d4e8;max-width:640px">Type your clinic's name, then press "Call next patient". Open it full screen to try it on any TV.</p>
-<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:36px;align-items:center">
-<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px;max-width:380px">
-<label class="field">Clinic name<input id="tv-name" value="Sri Murugan Clinic"></label>
-<label class="field">Doctor's name<input id="tv-doc" value="Dr. R. Kumar"></label>
-<div class="row"><button id="tv-next" class="btn btn-mint" type="button">Call next patient &rarr;</button><button id="tv-full" class="btn" type="button" style="background:transparent;color:#fff;border:1.5px solid #5a74a8">Full screen</button></div>
-</div>
-<div style="flex:2 1 520px;min-width:0">
-<div class="tvset"><div id="tvscreen" class="tvscreen">
-<div class="tvtop"><span id="tv-clinic"></span><span id="tv-clock"></span></div>
-<div class="tvbody">
-<div class="tvnow"><p class="tvlab">NOW SERVING</p><p id="tv-token" class="tvtoken"></p><p id="tv-pname" class="tvp"></p><p id="tv-room" class="tvroom"></p></div>
-<div class="tvnext"><p class="tvlab">NEXT</p><div id="tv-list"></div></div>
-</div>
-<div class="tvfoot">Please wait for your token to be called &middot; Thank you for your patience</div>
-</div></div>
-<div class="tvstand"></div>
-</div>
-</div>
-</div></section>
-
 <section id="try" style="background:#f3f8f6"><div class="wrap sec">
 <p class="kick">TRY IT IN 60 SECONDS</p>
 <h2 class="h2 disp">Run one patient through your clinic.</h2>
@@ -287,6 +230,30 @@ section{scroll-margin-top:20px}
 </div></div>
 </div></section>
 
+<section id="tv" style="background:#0b1f4b;color:#fff"><div class="wrap sec">
+<p class="kick" style="color:#7fd8b4">YOUR WAITING-ROOM TV</p>
+<h2 class="h2 disp">See your clinic's queue on the big screen.</h2>
+<p style="margin:12px 0 0;font-size:17px;color:#c9d4e8;max-width:640px">Type your clinic's name, then press "Call next patient". Open it full screen to try it on any TV.</p>
+<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:36px;align-items:center">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px;max-width:380px">
+<label class="field">Clinic name<input id="tv-name" value="Sri Murugan Clinic"></label>
+<label class="field">Doctor's name<input id="tv-doc" value="Dr. R. Kumar"></label>
+<div class="row"><button id="tv-next" class="btn btn-mint" type="button">Call next patient &rarr;</button><button id="tv-full" class="btn" type="button" style="background:transparent;color:#fff;border:1.5px solid #5a74a8">Full screen</button></div>
+</div>
+<div style="flex:2 1 520px;min-width:0">
+<div class="tvset"><div id="tvscreen" class="tvscreen">
+<div class="tvtop"><span id="tv-clinic"></span><span id="tv-clock"></span></div>
+<div class="tvbody">
+<div class="tvnow"><p class="tvlab">NOW SERVING</p><p id="tv-token" class="tvtoken"></p><p id="tv-pname" class="tvp"></p><p id="tv-room" class="tvroom"></p></div>
+<div class="tvnext"><p class="tvlab">NEXT</p><div id="tv-list"></div></div>
+</div>
+<div class="tvfoot">Please wait for your token to be called &middot; Thank you for your patience</div>
+</div></div>
+<div class="tvstand"></div>
+</div>
+</div>
+</div></section>
+
 <section id="check"><div class="wrap sec">
 <p class="kick">CLINIC HEALTH CHECK</p>
 <h2 class="h2 disp" style="max-width:820px">How healthy is your clinic's back office?</h2>
@@ -301,6 +268,41 @@ section{scroll-margin-top:20px}
 <div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">RUN IT YOUR WAY</p><h3>Cloud, your own server, or offline</h3><p class="muted">Hosted by us in India, installed on a clinic computer with outside access by static IP, or used only on your clinic network.</p></div>
 <div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">LIVE IN ABOUT A WEEK</p><h3>We do the setup</h3><p class="muted">Free demo, we load your medicines, fees and staff, one training session per role, and we stay on call the first week.</p></div>
 <div class="card3"><p class="kick" style="font-size:13px;letter-spacing:1px">OUR FIRST CLINIC</p><h3>Live at ASM Cancer &amp; Skin Clinic</h3><p class="muted">Running its queue, prescriptions, pharmacy and accounts on Medically from December 2026.</p></div>
+</div></section>
+
+<section id="website" class="hero" style="background:#13295e"><div class="wrap">
+<div style="flex:1 1 400px;min-width:0">
+<p class="kick" style="color:#7fd8b4">BONUS · FREE WITH EVERY PLAN</p>
+<h2 class="disp" style="margin:12px 0 0;font-size:clamp(34px,4.4vw,52px);line-height:1.05">Your clinic, online in 10 seconds.</h2>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#c9d4e8">Type your clinic's name and watch your website appear. Every Medically clinic gets it free — along with the software that runs your queue, prescriptions, pharmacy and accounts.</p>
+<div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;max-width:460px">
+<label class="field">Clinic name<input id="f-clinic" value="Sri Murugan Clinic"></label>
+<div class="row"><label class="field">Doctor's name<input id="f-doctor" value="Dr. R. Kumar"></label><label class="field" style="flex:1 1 140px">Qualification<input id="f-qual" value="MBBS, MD"></label></div>
+<div class="row"><label class="field">Speciality<select id="f-spec"></select></label><label class="field" style="flex:1 1 140px">Town<input id="f-town" value="Chidambaram"></label></div>
+<label class="field">Consultation timings<input id="f-time" value="Mon–Sat · 9 AM–1 PM, 5–9 PM"></label>
+<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="photo-label">Add the doctor's photo</span><input id="f-photo" type="file" accept="image/*"></label>
+<label class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fd8b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="8.5" cy="8.5" r="1.2"/></svg><span id="logo-label">Add the clinic's logo</span><input id="f-logo" type="file" accept="image/*"></label>
+</div>
+</div>
+<div style="flex:1 1 560px;min-width:0">
+<div class="browser">
+<div class="bar"><span class="dot" style="background:#f2685f"></span><span class="dot" style="background:#f5bd4f"></span><span class="dot" style="background:#5ac05a"></span>
+<div class="url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b id="p-slug" style="color:#0b1f4b"></b>.getmedically.in</span></div></div>
+<div class="site">
+<div style="display:flex;align-items:center;gap:12px"><img id="p-logo" class="hidden" alt="Clinic logo" style="height:52px;max-width:140px;width:auto;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1px solid #dbe7e3"><div id="p-initial" style="width:46px;height:46px;border-radius:12px;background:#087a5b;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center"></div>
+<div><p id="p-clinic" style="margin:0;font-size:20px;font-weight:800"></p><p id="p-sub" class="muted" style="margin:2px 0 0;font-size:13px"></p></div></div>
+<h2 id="p-tag" class="disp" style="margin:22px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.5px"></h2>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:16px">
+<img id="p-photo" class="avatar hidden" alt="Doctor's photo" style="object-fit:cover;border:3px solid #dff1ea">
+<div id="p-init2" class="avatar" style="background:#dff1ea;color:#06603f;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center"></div>
+<div style="flex:1 1 200px;min-width:0"><p id="p-doc" style="margin:0;font-size:18px;font-weight:800"></p><p id="p-qual" class="muted" style="margin:2px 0 0;font-size:14px"></p>
+<p style="margin:8px 0 0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#06603f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="p-time"></span></p></div></div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:700"><span style="background:#087a5b;color:#fff;padding:10px 16px;border-radius:9px">Call now</span><span style="background:#25d366;color:#0b1f4b;padding:10px 16px;border-radius:9px">WhatsApp</span><span style="background:#fff;border:1.5px solid #c9d8d3;padding:9px 16px;border-radius:9px">Directions</span></div>
+<p class="kick" style="margin-top:22px;font-size:12px;letter-spacing:1px">SERVICES</p>
+<div id="p-services" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"></div>
+</div></div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px"><a class="btn btn-mint" href="#demo">Claim this website →</a><span style="font-size:14px;color:#c9d4e8">Free with Medically · Google profile setup included</span></div>
+</div>
 </div></section>
 
 <section id="pricing" style="background:#0b1f4b;color:#fff"><div class="wrap" style="padding-top:72px;padding-bottom:72px">
