@@ -147,7 +147,18 @@ section{scroll-margin-top:20px}
 .fcount{font-size:13px;font-weight:700;color:#087a5b;white-space:nowrap}
 .fquick{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .fquick button{border:1px solid #dbe7e3;background:#f3f8f6;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#3d5560;cursor:pointer;font-family:inherit}
-.fgrid{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.fwrap{position:relative;margin-top:26px}
+.fgrid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.fgrid::-webkit-scrollbar{display:none}
+.fgrid .fcard{flex:0 0 300px;scroll-snap-align:start}
+.fnav{display:flex;align-items:center;gap:10px;margin-top:6px}
+.fnav button.arr{width:44px;height:44px;border-radius:50%;border:1.5px solid #c9d8d3;background:#fff;font-size:18px;cursor:pointer;color:#0b1f4b}
+.fnav button.arr:disabled{opacity:.35;cursor:default}
+.fdots{display:flex;gap:6px;flex-wrap:wrap}
+.fdots button{border:none;background:#f3f8f6;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#5a6f78;cursor:pointer;font-family:inherit}
+.fdots button.on{background:#0b1f4b;color:#fff}
+.fcard.gone{display:none}
+@media (max-width:700px){.fgrid .fcard{flex:0 0 82%}.fdots{display:none}}
 .fcard{background:#fbfdfc;border:1px solid #dbe7e3;border-radius:16px;padding:20px;transition:opacity .2s}
 .fcard.dim{opacity:.35}
 .fhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -184,7 +195,8 @@ section{scroll-margin-top:20px}
 <p class="muted" style="margin:12px 0 0;font-size:17px;max-width:640px">Every feature below comes in every plan. Type what you're looking for.</p>
 <div class="fsearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="f-search" placeholder="Try: GST, expiry, payroll, token, thermal printer…" aria-label="Search features"><span id="f-count" class="fcount"></span></div>
 <div id="f-quick" class="fquick"></div>
-<div id="f-grid" class="fgrid"></div>
+<div class="fwrap"><div id="f-grid" class="fgrid"></div></div>
+<div class="fnav"><button type="button" class="arr" id="f-prev" aria-label="Previous">&larr;</button><button type="button" class="arr" id="f-next" aria-label="Next">&rarr;</button><div id="f-dots" class="fdots"></div></div>
 <div id="f-none" class="fnone hidden"><b>Not listed?</b> Many clinics ask for small additions. <a id="f-ask" class="btn btn-green" style="margin-left:8px;padding:10px 16px;font-size:14px" href="#">Ask us on WhatsApp</a></div>
 </div></section>
 
@@ -554,10 +566,18 @@ F.forEach(([t,ic,items])=>{const c=document.createElement('div');c.className='fc
 const SYN={gst:'gst hsn mrp tax',expiry:'expiry expired batch',payroll:'payroll salary attendance leave',token:'token queue tv',printer:'thermal print letterhead',upi:'upi card cash payment',report:'report dashboard excel',stock:'stock store counter refill batch',bill:'bill billing',backup:'backup data audit',website:'website google'};
 function run(){const q=s.value.trim().toLowerCase();let hits=0;
  const words=q?q.split(/\s+/).flatMap(w=>(SYN[w]||w).split(' ')):[];
- g.querySelectorAll('.fcard').forEach(c=>{let any=false;c.querySelectorAll('.fitem').forEach(it=>{const m=!q||words.some(w=>w.length>1&&it.dataset.k.includes(w));it.classList.toggle('hit',!!q&&m);it.classList.toggle('miss',!!q&&!m);if(m){any=true;if(q)hits++}});c.classList.toggle('dim',!!q&&!any)});
+ g.querySelectorAll('.fcard').forEach(c=>{let any=false;c.querySelectorAll('.fitem').forEach(it=>{const m=!q||words.some(w=>w.length>1&&it.dataset.k.includes(w));it.classList.toggle('hit',!!q&&m);it.classList.toggle('miss',!!q&&!m);if(m){any=true;if(q)hits++}});c.classList.toggle('gone',!!q&&!any&&hits>=0&&words.length>0&&true)});
+ if(q&&!g.querySelector('.fcard:not(.gone)'))g.querySelectorAll('.fcard').forEach(c=>c.classList.remove('gone'));
+ g.scrollLeft=0;setTimeout(nav,50);
  cnt.textContent=q?(hits?'✓ '+hits+' included':'No match'):total+' features';
  none.classList.toggle('hidden',!q||hits>0);
  document.getElementById('f-ask').href='https://wa.me/918438196257?text='+encodeURIComponent('Hi, does Medically support: '+s.value);}
+const dots=document.getElementById('f-dots'),pv=document.getElementById('f-prev'),nx=document.getElementById('f-next');
+F.forEach(([t],i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{const c=g.children[i];if(c.classList.contains('gone')){s.value='';run()}g.scrollLeft=g.children[i].offsetLeft-g.offsetLeft;};dots.appendChild(b)});
+function nav(){pv.disabled=g.scrollLeft<5;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-5;
+ const cards=[...g.children];let cur=0;cards.forEach((c,i)=>{if(!c.classList.contains('gone')&&c.offsetLeft-g.offsetLeft<=g.scrollLeft+20)cur=i});[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);d.style.display=cards[i].classList.contains('gone')?'none':''})}
+const step=()=>(g.querySelector('.fcard:not(.gone)')||{offsetWidth:300}).offsetWidth+16;
+pv.onclick=()=>{g.scrollLeft-=step()};nx.onclick=()=>{g.scrollLeft+=step()};g.addEventListener('scroll',()=>{clearTimeout(g._t);g._t=setTimeout(nav,60)});addEventListener('resize',nav);
 s.addEventListener('input',run);
 ['GST','Expiry','Payroll','Token','Thermal printer','Backup','UPI'].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{s.value=w;run()};document.getElementById('f-quick').appendChild(b)});
 run();
