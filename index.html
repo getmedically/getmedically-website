@@ -181,13 +181,20 @@ section{scroll-margin-top:20px}
  #pricing h2.disp{font-size:30px!important}
  .shot{box-shadow:0 8px 18px rgba(11,31,75,.10)!important}
 }
+.wa-it{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #cfe7dc}
+.wa-it b{display:block;font-size:16px}.wa-it span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#3d5560}
+.preg{margin-top:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:14px}
+.preg p{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:1px;color:#087a5b}
+.preg .row2{display:flex;gap:8px;flex-wrap:wrap}
+.preg .in{flex:1 1 120px;border:1px solid #dbe7e3;border-radius:8px;padding:9px 10px;font-size:13px;color:#7b8b86;background:#f8fbfa}
+.preg .go{background:#087a5b;color:#fff;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
 <div class="logo-chip"><img src="assets/logo.webp" alt="Medically — Complete Digital Solution for Clinics" style="height:44px;width:auto"></div>
-<nav><a href="#features">Features</a><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#website">Free website</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
+<nav><a href="#features">Features</a><a href="#whatsapp">WhatsApp</a><a href="#day">A day at your clinic</a><a href="#try">Try it</a><a href="#check">Health check</a><a href="#website">Free website</a><a href="#pricing">Pricing</a><a class="btn btn-mint" style="padding:11px 18px;font-size:15px" href="#demo">Book a free demo</a></nav>
 </div></header>
 
 <section id="video" class="hero" style="text-align:center"><div class="wrap" style="display:block;padding-top:56px;padding-bottom:72px">
@@ -255,6 +262,25 @@ section{scroll-margin-top:20px}
 <img id="d-img" class="shot" style="margin-top:20px" alt="">
 <p class="swipe-hint">Swipe the screen or tap → for the next moment</p>
 </div></div>
+</div></section>
+
+<section id="whatsapp" style="background:#eaf6f1"><div class="wrap sec">
+<p class="kick">WHATSAPP ASSISTANT</p>
+<h2 class="h2 disp" style="max-width:860px">Patients register on WhatsApp. Your front desk stops answering the phone.</h2>
+<p class="muted" style="margin:12px 0 0;font-size:17px;max-width:680px">Your clinic's WhatsApp number answers day and night &mdash; and everything goes straight into Medically.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<div id="wa-box" style="flex:1 1 560px;min-width:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(11,31,75,.14);background:#fff;max-width:760px;margin:0 auto">
+<video id="wa-video" controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="Medically WhatsApp assistant video"></video>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+<div class="wa-it"><b>Register &amp; get a token</b><span>Name and age on WhatsApp &rarr; patient ID and token in Medically.</span></div>
+<div class="wa-it"><b>Live queue updates</b><span>"You're next but one" &mdash; patients arrive on time, not an hour early.</span></div>
+<div class="wa-it"><b>Instant answers</b><span>Timings, fees, location and holidays, any time of day.</span></div>
+<div class="wa-it"><b>Prescription on WhatsApp</b><span>Sent after the visit, with the follow-up reminder.</span></div>
+<div class="wa-it"><b>Refill &amp; follow-up reminders</b><span>Patients come back when they should.</span></div>
+<div class="wa-it"><b>Hands over to staff</b><span>Anything the assistant can't answer goes to your team.</span></div>
+</div>
+</div>
 </div></section>
 
 <section id="try" style="background:#f3f8f6"><div class="wrap sec">
@@ -325,7 +351,7 @@ section{scroll-margin-top:20px}
 <div style="flex:1 1 400px;min-width:0">
 <p class="kick" style="color:#7fd8b4">BONUS · FREE WITH EVERY PLAN</p>
 <h2 class="disp" style="margin:12px 0 0;font-size:clamp(34px,4.4vw,52px);line-height:1.05">Your clinic, online in 10 seconds.</h2>
-<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#c9d4e8">Type your clinic's name and watch your website appear. Every Medically clinic gets it free — along with the software that runs your queue, prescriptions, pharmacy and accounts.</p>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#c9d4e8">Type your clinic's name and watch your website appear. Patients can register and get a token right from it — straight into Medically's queue. Free with every plan.</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;max-width:460px">
 <label class="field">Clinic name<input id="f-clinic" value="Sri Murugan Clinic"></label>
 <div class="row"><label class="field">Doctor's name<input id="f-doctor" value="Dr. R. Kumar"></label><label class="field" style="flex:1 1 140px">Qualification<input id="f-qual" value="MBBS, MD"></label></div>
@@ -349,6 +375,7 @@ section{scroll-margin-top:20px}
 <div style="flex:1 1 200px;min-width:0"><p id="p-doc" style="margin:0;font-size:18px;font-weight:800"></p><p id="p-qual" class="muted" style="margin:2px 0 0;font-size:14px"></p>
 <p style="margin:8px 0 0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#06603f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="p-time"></span></p></div></div>
 <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;font-weight:700"><span style="background:#087a5b;color:#fff;padding:10px 16px;border-radius:9px">Call now</span><span style="background:#25d366;color:#0b1f4b;padding:10px 16px;border-radius:9px">WhatsApp</span><span style="background:#fff;border:1.5px solid #c9d8d3;padding:9px 16px;border-radius:9px">Directions</span></div>
+<div class="preg"><p>REGISTER &amp; GET A TOKEN</p><div class="row2"><span class="in">Patient name</span><span class="in">Phone number</span><span class="go">Get token</span></div></div>
 <p class="kick" style="margin-top:22px;font-size:12px;letter-spacing:1px">SERVICES</p>
 <div id="p-services" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"></div>
 </div></div>
@@ -467,6 +494,7 @@ $('t-patient').addEventListener('input',render);
 render();
 </script>
 <script>
+(function(){const w=document.getElementById('wa-video'),wb=document.getElementById('wa-box'),q=matchMedia('(max-width: 700px)');function p(){const vt=q.matches;w.src=vt?'assets/medically-whatsapp-vertical.mp4':'assets/medically-whatsapp.mp4';w.poster=vt?'assets/whatsapp-poster-vertical.webp':'assets/whatsapp-poster.webp';wb.style.maxWidth=vt?'420px':'760px'}p();q.addEventListener&&q.addEventListener('change',p);})();
 (function(){const v=document.getElementById('explainer'),box=document.getElementById('vbox');
 const mq=window.matchMedia('(max-width: 700px)');let cur='';
 let mode='story';
@@ -563,7 +591,7 @@ const I={
  staff:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11h5M18.5 8.5v5"/>',owner:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  safe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
 const F=[
- ['Front desk','desk',['Appointments & walk-ins','Token queue','Waiting-room TV display ("Now serving")','Patient registration with unique ID (UHID)','Full visit history per patient','Search by name, UHID or phone']],
+ ['Front desk','desk',['Appointments & walk-ins','Token queue','Waiting-room TV display ("Now serving")','Online registration from your clinic website','WhatsApp assistant: registration & token','WhatsApp answers: timings, fees, location','Live queue updates on WhatsApp','Patient registration with unique ID (UHID)','Full visit history per patient','Search by name, UHID or phone']],
  ['Doctor','doc',['Vitals: BP, pulse, temperature, weight','Complaints, diagnosis & notes','Prescriptions with live counter stock','Print on your own letterhead','Mark medicines to "buy outside"','Sends straight to the pharmacy']],
  ['Pharmacy','pharm',['Pharmacy billing from the prescription','Walk-in pharmacy sales','Two-level stock: main store + counter','Batch & expiry tracking','Expired batches blocked from sale','End-of-day refill list','Receive stock & stock adjustments with reason','Thermal receipt printing']],
  ['Billing & cash','cash',['Consultation billing','GST-inclusive prices (MRP)','Cash, UPI & card payments','Daily cash closing by notes & coins','Cancelled bills kept with reason','Expenses with receipts']],
@@ -575,7 +603,7 @@ const g=document.getElementById('f-grid'),s=document.getElementById('f-search'),
 let total=0;
 F.forEach(([t,ic,items])=>{const c=document.createElement('div');c.className='fcard';c.innerHTML='<div class="fhead"><span class="ficon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[ic]+'</svg></span><h3></h3></div>';c.querySelector('h3').textContent=t;
  items.forEach(x=>{const d=document.createElement('div');d.className='fitem';d.textContent=x;d.dataset.k=(t+' '+x).toLowerCase();c.appendChild(d);total++});g.appendChild(c)});
-const SYN={gst:'gst hsn mrp tax',expiry:'expiry expired batch',payroll:'payroll salary attendance leave',token:'token queue tv',printer:'thermal print letterhead',upi:'upi card cash payment',report:'report dashboard excel',stock:'stock store counter refill batch',bill:'bill billing',backup:'backup data audit',website:'website google'};
+const SYN={whatsapp:'whatsapp',online:'online website registration',registration:'registration register',gst:'gst hsn mrp tax',expiry:'expiry expired batch',payroll:'payroll salary attendance leave',token:'token queue tv',printer:'thermal print letterhead',upi:'upi card cash payment',report:'report dashboard excel',stock:'stock store counter refill batch',bill:'bill billing',backup:'backup data audit',website:'website google'};
 function run(){const q=s.value.trim().toLowerCase();let hits=0;
  const words=q?q.split(/\s+/).flatMap(w=>(SYN[w]||w).split(' ')):[];
  g.querySelectorAll('.fcard').forEach(c=>{let any=false;c.querySelectorAll('.fitem').forEach(it=>{const m=!q||words.some(w=>w.length>1&&it.dataset.k.includes(w));it.classList.toggle('hit',!!q&&m);it.classList.toggle('miss',!!q&&!m);if(m){any=true;if(q)hits++}});c.classList.toggle('gone',!!q&&!any&&hits>=0&&words.length>0&&true)});
@@ -591,7 +619,7 @@ function nav(){pv.disabled=g.scrollLeft<5;nx.disabled=g.scrollLeft+g.clientWidth
 const step=()=>(g.querySelector('.fcard:not(.gone)')||{offsetWidth:300}).offsetWidth+16;
 pv.onclick=()=>{g.scrollLeft-=step()};nx.onclick=()=>{g.scrollLeft+=step()};g.addEventListener('scroll',()=>{clearTimeout(g._t);g._t=setTimeout(nav,60)});addEventListener('resize',nav);
 s.addEventListener('input',run);
-['GST','Expiry','Payroll','Token','Thermal printer','Backup','UPI'].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{s.value=w;run()};document.getElementById('f-quick').appendChild(b)});
+['WhatsApp','GST','Expiry','Payroll','Token','Thermal printer','Backup'].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{s.value=w;run()};document.getElementById('f-quick').appendChild(b)});
 run();
 })();
 </script>
