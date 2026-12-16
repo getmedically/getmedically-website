@@ -181,6 +181,15 @@ section{scroll-margin-top:20px}
  #pricing h2.disp{font-size:30px!important}
  .shot{box-shadow:0 8px 18px rgba(11,31,75,.10)!important}
 }
+.wa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wa-dots{display:none}
+@media (max-width:700px){
+.wa-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;scroll-padding:0 20px}
+.wa-list::-webkit-scrollbar{display:none}
+.wa-list .wa-it{flex:0 0 78%;scroll-snap-align:start;padding:18px}
+.wa-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.wa-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#b9d6ca;cursor:pointer;transition:width .2s}
+.wa-dots button.on{width:22px;background:#087a5b}}
 .wa-it{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #cfe7dc}
 .wa-it b{display:block;font-size:16px}.wa-it span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#3d5560}
 .preg{margin-top:16px;background:#fff;border:1px solid #dbe7e3;border-radius:14px;padding:14px}
@@ -272,14 +281,14 @@ section{scroll-margin-top:20px}
 <div id="wa-box" style="flex:1 1 560px;min-width:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(11,31,75,.14);background:#fff;max-width:760px;margin:0 auto">
 <video id="wa-video" controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="Medically WhatsApp assistant video"></video>
 </div>
-<div style="flex:1 1 340px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+<div style="flex:1 1 340px;min-width:0"><div class="wa-list" id="wa-list">
 <div class="wa-it"><b>Register &amp; get a token</b><span>Name and age on WhatsApp &rarr; patient ID and token in Medically.</span></div>
 <div class="wa-it"><b>Live queue updates</b><span>"You're next but one" &mdash; patients arrive on time, not an hour early.</span></div>
 <div class="wa-it"><b>Instant answers</b><span>Timings, fees, location and holidays, any time of day.</span></div>
 <div class="wa-it"><b>Prescription on WhatsApp</b><span>Sent after the visit, with the follow-up reminder.</span></div>
 <div class="wa-it"><b>Refill &amp; follow-up reminders</b><span>Patients come back when they should.</span></div>
 <div class="wa-it"><b>Hands over to staff</b><span>Anything the assistant can't answer goes to your team.</span></div>
-</div>
+</div><div class="wa-dots" id="wa-dots"></div></div>
 </div>
 </div></section>
 
@@ -494,6 +503,7 @@ $('t-patient').addEventListener('input',render);
 render();
 </script>
 <script>
+(function(){const l=document.getElementById('wa-list'),d=document.getElementById('wa-dots'),c=[...l.children];c.forEach((x,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>l.scrollTo({left:x.offsetLeft-l.offsetLeft-20,behavior:'smooth'});d.appendChild(b)});function u(){let k=0,m=1e9;c.forEach((x,i)=>{const v=Math.abs(x.offsetLeft-l.offsetLeft-20-l.scrollLeft);if(v<m){m=v;k=i}});if(l.scrollLeft+l.clientWidth>=l.scrollWidth-4)k=c.length-1;[...d.children].forEach((b,i)=>b.classList.toggle('on',i==k))}l.addEventListener('scroll',u,{passive:true});u();})();
 (function(){const w=document.getElementById('wa-video'),wb=document.getElementById('wa-box'),q=matchMedia('(max-width: 700px)');function p(){const vt=q.matches;w.src=vt?'assets/medically-whatsapp-vertical.mp4':'assets/medically-whatsapp.mp4';w.poster=vt?'assets/whatsapp-poster-vertical.webp':'assets/whatsapp-poster.webp';wb.style.maxWidth=vt?'420px':'760px'}p();q.addEventListener&&q.addEventListener('change',p);})();
 (function(){const v=document.getElementById('explainer'),box=document.getElementById('vbox');
 const mq=window.matchMedia('(max-width: 700px)');let cur='';
